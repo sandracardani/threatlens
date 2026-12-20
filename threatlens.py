@@ -1,5 +1,6 @@
 import subprocess
 import sys
+import ipaddress
 
 try:
     # Läs in hotindikatorer
@@ -29,13 +30,22 @@ if "--online" in sys.argv:
             check=True
         )
 
-        external_threats = response.stdout.splitlines()
+        external_threats = []
+
+        for line in response.stdout.splitlines():
+            try:
+                ip = ipaddress.ip_address(line.strip())
+                external_threats.append(str(ip))
+            except ValueError:
+                continue
+
+        threats.extend(external_threats)
         print("Externa hotindikatorer:", len(external_threats))
 
     except (subprocess.CalledProcessError, OSError):
         print("Extern hotlista kunde inte hämtas.")
 
-print("Hotindikatorer:", threats)
+print("Totalt antal hotindikatorer:", len(threats))
 print("Antal loggrader:", len(logs))
 
 # Jämför nätverksloggen med hotlistan

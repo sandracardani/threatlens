@@ -108,3 +108,22 @@ endast den lokala hotlistan.
 Vid testkörningen hämtades 4657 rader från Blocklist.de.
 Jag kontrollerade även att skriptet fungerade offline.
 
+## 2026-12-20 – Validering av externa hotindikatorer
+
+Med kodstöd från AI använde jag ipaddress för att
+validera externa IP-adresser innan de läggs till i
+hotlistan.
+
+För att testa funktionen skapade jag en tillfällig
+testmiljö utanför mitt repository. Jag lade till en
+simulerad loggrad med en IP-adress från Blocklist.de.
+
+Testet gav två träffar offline och tre träffar online,
+vilket bekräftar att den externa hotinformationen
+används i analysen.
+
+På så sätt kunde jag testa funktionen utan att ändra
+projektets ursprungliga testdata.
+
+
+
