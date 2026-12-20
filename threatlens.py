@@ -8,3 +8,14 @@ with open("network.log", "r") as file:
 
 print("Hotindikatorer:", threats)
 print("Antal loggrader:", len(logs))
+
+# Jämför nätverksloggen med hotlistan
+for log in logs:
+    parts = log.split()
+    source_ip = parts[2]
+    destination_ip = parts[3]
+
+    if source_ip in threats or destination_ip in threats:
+        print("TRÄFF:", log)
+        
+        

@@ -29,3 +29,14 @@ Jag testade skriptet i Kali och kontrollerade att båda
 hotindikatorerna och samtliga fyra loggrader lästes in.
 
 Testet lyckades utan felmeddelanden.
+
+## 2026-12-20 – Jämförelse av IP-adresser
+
+AI gav kodförslag och förklarade hur for-loopar,
+listindex, if-satser och operatorerna in och or fungerar.
+
+Skriptet går igenom nätverksloggen rad för rad och
+jämför källans och destinationens IP-adresser med
+hotlistan.
+
+Testet gav två av fyra förväntade träffar.
