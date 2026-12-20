@@ -172,3 +172,22 @@ identifierades som ogiltiga och två gav korrekta träffar.
 
 Jag kompletterade även results.txt med samma räknare
 som visas i terminalen och verifierade exporten.
+
+## 2026-12-20 – Avslutande funktionstester
+
+Jag skapade en tillfällig testmiljö med kopior av
+projektfilerna för att kunna testa olika scenarier
+utan att påverka originalfilerna.
+
+Med stöd från AI genomförde jag två kompletterande
+testfall:
+
+- En loggrad utan matchande IP-adresser gav noll träffar.
+- En loggrad där både käll- och destinationsadressen
+  matchade hotlistan gav en träff och båda adresserna
+  rödmarkerades.
+
+Jag verifierade även att onlineläget fortfarande
+fungerade efter de senaste ändringarna.
+
+Samtliga genomförda tester gav förväntat resultat.
