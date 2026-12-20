@@ -32,7 +32,7 @@ Testet lyckades utan felmeddelanden.
 
 ## 2026-12-20 – Jämförelse av IP-adresser
 
-AI gav kodförslag och förklarade hur for-loopar,
+AI gav kodförslag och repeterade för mig hur for-loopar,
 listindex, if-satser och operatorerna in och or fungerar.
 
 Skriptet går igenom nätverksloggen rad för rad och
@@ -40,3 +40,14 @@ jämför källans och destinationens IP-adresser med
 hotlistan.
 
 Testet gav två av fyra förväntade träffar.
+
+## 2026-12-20 – Sammanställning av träffar
+
+AI hjälpte mig att implementera en räknare och
+förklarade hur hits += 1 och indrag fungerar.
+
+Jag lade till en räknare som ökar vid varje matchande
+loggrad. Totalsumman skrivs ut efter avslutad analys.
+
+Testet visade två träffar, vilket stämmer med testdatan.
+

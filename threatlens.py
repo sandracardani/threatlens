@@ -10,6 +10,8 @@ print("Hotindikatorer:", threats)
 print("Antal loggrader:", len(logs))
 
 # Jämför nätverksloggen med hotlistan
+hits = 0
+
 for log in logs:
     parts = log.split()
     source_ip = parts[2]
@@ -17,5 +19,6 @@ for log in logs:
 
     if source_ip in threats or destination_ip in threats:
         print("TRÄFF:", log)
+        hits += 1
         
-        
+print ("Antal träffar:", hits)
