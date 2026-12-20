@@ -19,3 +19,13 @@ Syftet är att kunna testa skriptet under kontrollerade
 förhållanden utan att använda känsliga uppgifter.
 
 Förväntat resultat är två träffar av fyra loggrader.
+
+## 2026-12-20 – Inläsning av data
+
+AI gav kodförslag och förklarade hur with open(),
+read(), splitlines() och len() fungerar.
+
+Jag testade skriptet i Kali och kontrollerade att båda
+hotindikatorerna och samtliga fyra loggrader lästes in.
+
+Testet lyckades utan felmeddelanden.
