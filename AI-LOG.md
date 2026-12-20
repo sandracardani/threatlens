@@ -51,3 +51,24 @@ loggrad. Totalsumman skrivs ut efter avslutad analys.
 
 Testet visade två träffar, vilket stämmer med testdatan.
 
+## 2026-12-20 – Resultatfil
+
+AI gav kodförslag för att spara matchande loggrader
+i en lista och skriva analysresultatet till en textfil.
+
+Jag testade skriptet och verifierade innehållet i
+results.txt med kommandot cat.
+
+En .gitignore skapades för att undvika att genererade
+analysresultat av misstag laddas upp till GitHub.
+
+
+
+
+
+
+
+
+
+
+
