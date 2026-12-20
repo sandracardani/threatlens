@@ -8,3 +8,14 @@ och för att förklara Git-kommandon.
 Jag synkroniserade mitt repository med GitHub,
 skapade en utvecklingsbranch och en separat projektmapp.
 Jag kontrollerade resultatet med git status.
+
+## 2026-12-20 – Testdata
+
+AI hjälpte mig att ta fram simulerad nätverkstrafik
+och en lista med hotindikatorer.
+
+Jag skapade network.log och threatlist.txt.
+Syftet är att kunna testa skriptet under kontrollerade
+förhållanden utan att använda känsliga uppgifter.
+
+Förväntat resultat är två träffar av fyra loggrader.
