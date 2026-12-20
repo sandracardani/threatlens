@@ -1,10 +1,19 @@
-# Läs in hotindikatorer
-with open("threatlist.txt", "r") as file:
-    threats = file.read().splitlines()
+try:
+    # Läs in hotindikatorer
+    with open("threatlist.txt", "r") as file:
+        threats = file.read().splitlines()
 
-# Läs in nätverksloggen
-with open("network.log", "r") as file:
-    logs = file.read().splitlines()
+    # Läs in nätverksloggen och ignorera tomrader
+    with open("network.log", "r") as file:
+        logs = []
+
+        for line in file:
+            if line.strip():
+                logs.append(line.strip())
+
+except FileNotFoundError as error:
+    print("Filen saknas:", error.filename)
+    raise SystemExit(1)
 
 print("Hotindikatorer:", threats)
 print("Antal loggrader:", len(logs))
@@ -15,6 +24,11 @@ matched_logs = []
 
 for log in logs:
     parts = log.split()
+    
+    if len(parts) != 4:
+         print("Loggraden kunde inte analyseras.")
+         continue
+         
     source_ip = parts[2]
     destination_ip = parts[3]
 

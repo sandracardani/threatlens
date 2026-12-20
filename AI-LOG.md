@@ -63,11 +63,34 @@ En .gitignore skapades för att undvika att genererade
 analysresultat av misstag laddas upp till GitHub.
 
 
+## 2026-12-20 – Felhantering och felsökning
 
+AI hjälpte mig att implementera en kontroll av antalet
+fält i varje loggrad.
 
+Jag fick ett SyntaxError på grund av felaktig syntax
+i jämförelseoperatorn != och korrigerade detta.
 
+Felhanteringen testades genom att lägga till en
+felaktig loggrad. Skriptet hoppade över raden och
+fortsatte analysen med två korrekta träffar.
 
+## 2026-12-20 – Felhantering av saknade filer & tomma loggrader
 
+Med hjälp av AI anpassade jag felhanteringen till
+skriptet genom att använda try och except vid
+inläsning av filer.
+
+Jag testade felhanteringen genom att tillfälligt byta
+namn på hotlistan. Skriptet identifierade att filen
+saknades och avslutades med ett tydligt felmeddelande.
+
+Jag upptäckte även att tomma rader i network.log gav
+onödiga felmeddelanden.
+
+Med kodstöd från AI anpassade jag inläsningen med
+strip() för att filtrera bort tomma rader innan
+analysen påbörjas.
 
 
 
