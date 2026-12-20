@@ -16,6 +16,22 @@ Projektet är utvecklat inom kursen Applied Scripting.
 - Sammanställning och export av analysresultat.
 - Felhantering av saknade filer och ogiltig indata.
 
+## Flödesschema
+
+```mermaid
+flowchart TD
+    A["network.log"] --> C["Läs in och bearbeta lokala filer"]
+    B["threatlist.txt"] --> C
+    C --> D{"Onlineläge?"}
+    D -->|Ja| E["Hämta SSH-hotlista från Blocklist.de via curl"]
+    E --> F["Validera och lägg till externa hotindikatorer"]
+    D -->|Nej| G["Validera nätverksloggrader"]
+    F --> G
+    G --> H["Jämför käll- och destinations-IP mot hotlistan"]
+    H --> I["Sammanställ träffar och analysstatistik"]
+    I --> J["Terminalutskrift"]
+    I --> K["results.txt"]
+```
 ## Användning
 
 Skriptet är utvecklat och testat i Kali Linux och kräver Python 3 samt curl för onlineläget.
@@ -66,3 +82,4 @@ Skriptet är anpassat till projektets loggformat och räknar matchande loggrader
 ## Utvecklingsprocess
 
 Projektet har utvecklats stegvis med versionshantering i Git och stöd från AI. Utvecklingsprocessen, förbättringarna och genomförda tester dokumenteras i AI-LOG.md.
+
