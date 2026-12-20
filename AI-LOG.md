@@ -140,3 +140,35 @@ för att göra analysresultatet mer lättläst.
 Testkörningen visade att färgmarkeringen fungerade
 och att analysen fortfarande gav två korrekta träffar.
 
+## 2026-12-20 – Validering av IP-adresser i nätverksloggen
+
+Vid kodgranskningen upptäckte vi att skriptet
+kontrollerade loggradens struktur men inte om
+IP-adresserna var giltiga.
+
+Med kodstöd från AI utökade jag valideringen med
+ipaddress och felhantering genom try och except.
+
+Jag testade funktionen genom att lägga till en
+loggrad med en ogiltig IP-adress. Skriptet hoppade
+över raden och gav fortfarande två korrekta träffar.
+
+## 2026-12-20 – Förbättrad validering och resultatsammanställning
+
+Jag utökade valideringen till att även omfatta den
+lokala hotlistan, så att endast giltiga IP-adresser
+används i analysen.
+
+Jag upplevde att antalet loggrader i utskriften var
+otydligt. Med kodstöd från AI lade jag därför till
+separata räknare för analyserade och ogiltiga loggrader.
+
+Jag delade även upp koden i tydligare sektioner med
+kommentarer för att göra den mer lättläst.
+
+Vid testkörningen användes avsiktligt felaktig indata.
+Av sex inlästa loggrader analyserades fyra, två
+identifierades som ogiltiga och två gav korrekta träffar.
+
+Jag kompletterade även results.txt med samma räknare
+som visas i terminalen och verifierade exporten.

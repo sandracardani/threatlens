@@ -1,18 +1,32 @@
+# ===== IMPORT AV MODULER =====
 import subprocess
 import sys
 import ipaddress
 
 
-# Färgmarkering i terminalen
+# ===== TERMINALINSTÄLLNINGAR OCH FÄRGER =====
+
 RED = "\033[31m" if sys.stdout.isatty() else ""
 RESET = "\033[0m" if sys.stdout.isatty() else ""
 
 print("\n--- ThreatLens ---\n")
 
+# ===== INLÄSNING AV LOKALA FILER =====
+
 try:
     # Läs in hotindikatorer
     with open("threatlist.txt", "r") as file:
-        threats = file.read().splitlines()
+        threats = []
+
+        for line in file:
+            if not line.strip():
+                continue
+
+            try:
+                ip = ipaddress.ip_address(line.strip())
+                threats.append(str(ip))
+            except ValueError:
+                print("Hotlistan innehåller en ogiltig IP-adress.")
 
     # Läs in nätverksloggen och ignorera tomrader
     with open("network.log", "r") as file:
@@ -27,7 +41,8 @@ except FileNotFoundError as error:
     raise SystemExit(1)
     
 
-# Hämta extern hotinformation
+# ===== EXTERN HOTINFORMATION =====
+
 if "--online" in sys.argv:
     try:
         response = subprocess.run(
@@ -53,24 +68,39 @@ if "--online" in sys.argv:
     except (subprocess.CalledProcessError, OSError):
         print("Extern hotlista kunde inte hämtas.")
 
+# ===== SAMMANSTÄLLNING AV INDATA =====
+
 print("Totalt antal hotindikatorer:", len(threats))
-print("Antal loggrader:", len(logs))
+print("Inlästa loggrader:", len(logs))
 print("\n--- Analys ---")
 
-# Jämför nätverksloggen med hotlistan
+
+# ===== ANALYS OCH VALIDERING =====
+
+# Skapa räknare och resultatlista
 hits = 0
+analyzed_logs = 0
+invalid_logs = 0
 matched_logs = []
 
 for log in logs:
     parts = log.split()
-    
+    # Kontrollera loggradens struktur    
     if len(parts) != 4:
          print("Loggraden kunde inte analyseras.")
+         invalid_logs += 1
          continue
-         
-    source_ip = parts[2]
-    destination_ip = parts[3]
-
+    # Validera käll- och destinationsadress         
+    try:
+        source_ip = str(ipaddress.ip_address(parts[2]))
+        destination_ip = str(ipaddress.ip_address(parts[3]))
+    except ValueError:
+        print("Loggraden innehåller en ogiltig IP-adress.")
+        invalid_logs += 1
+        continue
+        
+    analyzed_logs += 1
+    # Identifiera och färgmarkera matchande IP-adresser
     if source_ip in threats or destination_ip in threats:
         display_parts = parts.copy()
 
@@ -84,7 +114,11 @@ for log in logs:
         hits += 1
         matched_logs.append(log)
         
+# ===== RESULTATSAMMANSTÄLLNING =====
+
 print("\n--- Resultat ---")
+print("Analyserade loggrader:", analyzed_logs)
+print("Ogiltiga loggrader:", invalid_logs)
 
 if hits > 0:
     print(f"Antal träffar: {RED}{hits}{RESET}")
@@ -92,9 +126,13 @@ else:
     print("Antal träffar:", hits)
 
 
-# Spara resultatet
+# ===== EXPORT AV ANALYSRESULTAT =====
+
 with open("results.txt", "w") as file:
-    file.write(f"Antal träffar: {hits}\n")
+    file.write(f"Inlästa loggrader: {len(logs)}\n")
+    file.write(f"Analyserade loggrader: {analyzed_logs}\n")
+    file.write(f"Ogiltiga loggrader: {invalid_logs}\n")
+    file.write(f"Antal träffar: {hits}\n\n")
 
     for log in matched_logs:
         file.write(log + "\n")
