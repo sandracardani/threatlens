@@ -1,0 +1,35 @@
+name: ThreatLens CI
+
+on:
+  push:
+    branches:
+      - feature/threatlens
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '4-threatlens/**'
+      - '.github/workflows/threatlens.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Test ThreatLens offline
+        working-directory: 4-threatlens
+        run: |
+          python3 threatlens.py
+          grep -Fx "Inlästa loggrader: 4" results.txt
+          grep -Fx "Analyserade loggrader: 4" results.txt
+          grep -Fx "Ogiltiga loggrader: 0" results.txt
+          grep -Fx "Antal träffar: 2" results.txts
