@@ -1,3 +1,6 @@
+import subprocess
+import sys
+
 try:
     # Läs in hotindikatorer
     with open("threatlist.txt", "r") as file:
@@ -14,6 +17,23 @@ try:
 except FileNotFoundError as error:
     print("Filen saknas:", error.filename)
     raise SystemExit(1)
+
+# Hämta extern hotinformation
+if "--online" in sys.argv:
+    try:
+        response = subprocess.run(
+            ["curl", "-fLsS", "--compressed", "--max-time", "20",
+             "https://lists.blocklist.de/lists/ssh.txt"],
+            capture_output=True,
+            text=True,
+            check=True
+        )
+
+        external_threats = response.stdout.splitlines()
+        print("Externa hotindikatorer:", len(external_threats))
+
+    except (subprocess.CalledProcessError, OSError):
+        print("Extern hotlista kunde inte hämtas.")
 
 print("Hotindikatorer:", threats)
 print("Antal loggrader:", len(logs))

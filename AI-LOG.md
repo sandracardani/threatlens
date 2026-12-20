@@ -92,6 +92,19 @@ Med kodstöd från AI anpassade jag inläsningen med
 strip() för att filtrera bort tomma rader innan
 analysen påbörjas.
 
+## 2026-12-20 – Extern Threat Intelligence
 
+Tanken från början var att använda Feodo Tracker som
+extern datakälla, men eftersom hotlistorna för tillfället
+är tomma valde jag istället Blocklist.de.
 
+Med hjälp av AI implementerade jag automatisk hämtning
+av hotinformation med curl och subprocess.
+
+Jag lade även till --online för att kunna välja om
+skriptet ska använda extern hotinformation eller
+endast den lokala hotlistan.
+
+Vid testkörningen hämtades 4657 rader från Blocklist.de.
+Jag kontrollerade även att skriptet fungerade offline.
 
