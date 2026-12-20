@@ -125,5 +125,18 @@ används i analysen.
 På så sätt kunde jag testa funktionen utan att ändra
 projektets ursprungliga testdata.
 
+## 2026-12-20 – Visuell förbättring av analysresultatet
 
+Jag uppmärksammade att det inte var tillräckligt
+tydligt vilken IP-adress som matchade hotlistan.
+
+Med kodstöd från AI implementerade jag därför
+rödmarkering av matchande IP-adresser och antalet
+träffar med hjälp av ANSI-färgkoder.
+
+Jag delade även upp utskriften i separata sektioner
+för att göra analysresultatet mer lättläst.
+
+Testkörningen visade att färgmarkeringen fungerade
+och att analysen fortfarande gav två korrekta träffar.
 

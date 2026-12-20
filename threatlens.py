@@ -2,6 +2,13 @@ import subprocess
 import sys
 import ipaddress
 
+
+# Färgmarkering i terminalen
+RED = "\033[31m" if sys.stdout.isatty() else ""
+RESET = "\033[0m" if sys.stdout.isatty() else ""
+
+print("\n--- ThreatLens ---\n")
+
 try:
     # Läs in hotindikatorer
     with open("threatlist.txt", "r") as file:
@@ -18,6 +25,7 @@ try:
 except FileNotFoundError as error:
     print("Filen saknas:", error.filename)
     raise SystemExit(1)
+    
 
 # Hämta extern hotinformation
 if "--online" in sys.argv:
@@ -47,6 +55,7 @@ if "--online" in sys.argv:
 
 print("Totalt antal hotindikatorer:", len(threats))
 print("Antal loggrader:", len(logs))
+print("\n--- Analys ---")
 
 # Jämför nätverksloggen med hotlistan
 hits = 0
@@ -63,11 +72,25 @@ for log in logs:
     destination_ip = parts[3]
 
     if source_ip in threats or destination_ip in threats:
-        print("TRÄFF:", log)
+        display_parts = parts.copy()
+
+        if source_ip in threats:
+            display_parts[2] = f"{RED}{parts[2]}{RESET}"
+
+        if destination_ip in threats:
+            display_parts[3] = f"{RED}{parts[3]}{RESET}"
+
+        print("TRÄFF:", " ".join(display_parts))
         hits += 1
         matched_logs.append(log)
         
-print ("Antal träffar:", hits)
+print("\n--- Resultat ---")
+
+if hits > 0:
+    print(f"Antal träffar: {RED}{hits}{RESET}")
+else:
+    print("Antal träffar:", hits)
+
 
 # Spara resultatet
 with open("results.txt", "w") as file:
