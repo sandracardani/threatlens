@@ -191,3 +191,15 @@ Jag verifierade även att onlineläget fortfarande
 fungerade efter de senaste ändringarna.
 
 Samtliga genomförda tester gav förväntat resultat.
+
+## 2026-12-21 – Separat repository och GitHub Actions
+
+Jag flyttade ThreatLens till ett eget repository med
+hjälp av git-filter-repo och kontrollerade att samtliga
+15 commits och deras ursprungliga tidpunkter bevarades.
+
+Med stöd från AI anpassade jag GitHub Actions till
+den nya projektstrukturen (issue #3).
+
+Jag testade ändringarna lokalt och fick förväntat
+resultat på samtliga kontroller.
