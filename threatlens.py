@@ -68,6 +68,14 @@ if "--online" in sys.argv:
     except (subprocess.CalledProcessError, OSError):
         print("Extern hotlista kunde inte hämtas.")
 
+# ===== KONTROLL AV HOTLISTAN =====
+
+# Utan hotindikatorer finns inget att jämföra med. Avbryt därför,
+# så att "0 träffar" inte misstolkas som att trafiken är säker.
+if not threats:
+    print("Fel: hotlistan är tom, analysen avbryts.", file=sys.stderr)
+    raise SystemExit(1)
+
 # ===== SAMMANSTÄLLNING AV INDATA =====
 
 print("Totalt antal hotindikatorer:", len(threats))
