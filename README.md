@@ -46,6 +46,17 @@ Skriptet är utvecklat och testat i Kali Linux och kräver Python 3 samt curl f�
 
 Kommandona körs från projektmappen.
 
+## Flaggor
+
+| Flagga | Beskrivning |
+|---|---|
+| `-h`, `--help` | Visar hjälptext. |
+| `--version` | Visar versionsnummer. |
+| `--online` | Hämtar extern SSH-hotlista från blocklist.de. |
+
+Utan flaggor körs analysen lokalt.
+Felaktiga flaggor ger ett felmeddelande och exit-kod 2.
+
 ## Projektfiler
 
 | Fil | Beskrivning |
