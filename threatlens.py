@@ -157,14 +157,18 @@ else:
 
 # ===== EXPORT AV ANALYSRESULTAT =====
 
-with open("results.txt", "w") as file:
-    file.write(f"Inlästa loggrader: {len(logs)}\n")
-    file.write(f"Analyserade loggrader: {analyzed_logs}\n")
-    file.write(f"Ogiltiga loggrader: {invalid_logs}\n")
-    file.write(f"Antal träffar: {hits}\n\n")
+try:
+    with open("results.txt", "w") as file:
+        file.write(f"Inlästa loggrader: {len(logs)}\n")
+        file.write(f"Analyserade loggrader: {analyzed_logs}\n")
+        file.write(f"Ogiltiga loggrader: {invalid_logs}\n")
+        file.write(f"Antal träffar: {hits}\n\n")
 
-    for log in matched_logs:
-        file.write(log + "\n")
+        for log in matched_logs:
+            file.write(log + "\n")
+except OSError as error:
+    print(f"Fel: kunde inte spara results.txt: {error}", file=sys.stderr)
+    raise SystemExit(1)
 
 print("Resultatet har sparats i results.txt")
 

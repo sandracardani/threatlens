@@ -221,3 +221,18 @@ Testade i Kali:
 
 Samtliga tester gav förväntat resultat.
 README uppdaterades med information om flaggorna.
+
+## 2026-12-23 – Felhantering vid export av resultat
+
+Med OpenCode och GPT-6 Sol tog jag fram och skapade issue #10 efter egen granskning och godkännande.
+
+AI-agenten föreslog och implementerade felhantering vid skrivning till results.txt. Jag granskade och godkände kodändringen.
+
+Testerna genomfördes med syntetiska data i en separat testmiljö. Jag upprepade sedan testerna själv i Kali.
+
+- Normal analys: exit-kod 0.
+- Fel vid öppning av resultatfil: exit-kod 1.
+- Simulerat fel under skrivning: exit-kod 1.
+- Inga Python-tracebacks eller missvisande sparbekräftelser vid skrivfel.
+
+Samtliga tester gav förväntat resultat. Ändringar och terminalkommandon godkändes av mig enligt principen Human in the Loop.
