@@ -203,3 +203,14 @@ den nya projektstrukturen (issue #3).
 
 Jag testade ändringarna lokalt och fick förväntat
 resultat på samtliga kontroller.
+
+## 2026-12-23 – AGENTS.md och VISION.md
+
+Med stöd från AI tog jag fram AGENTS.md och VISION.md
+utifrån kurskraven och projektets struktur.
+
+Jag granskade innehållet och kontrollerade att
+instruktioner, säkerhetsbegränsningar och framtida
+mål är anpassade till ThreatLens.
+
+Arbetet genomfördes utifrån issue #5.
