@@ -218,3 +218,20 @@ Testerna genomfördes med syntetiska data i en separat testmiljö. Jag upprepade
 - Inga Python-tracebacks eller missvisande sparbekräftelser vid skrivfel.
 
 Samtliga tester gav förväntat resultat. Ändringar och terminalkommandon godkändes av mig enligt principen Human in the Loop.
+
+## 2026-12-27 – Ny PR i Patrics projekt
+
+Gjorde om min tidigare PR så att flaggorna `--help` och `--output` fungerar med Patrics uppdaterade skript.
+
+**AI-stöd:**
+- Hjälp med Git, brancher och kodändringar.
+- Förslag på testfall.
+- Stöd vid dokumentation.
+
+**Eget arbete:**
+- Genomförde och granskade kodändringarna.
+- Utförde åtta tester i Kali.
+- Skapade en ny PR mot `main`.
+
+**Resultat:**
+Alla tester fungerade som förväntat och Patrics befintliga funktionalitet behölls.
