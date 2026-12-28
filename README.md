@@ -79,6 +79,17 @@ Nedan visas en lokal analys med syntetiska testdata.
 
 ![ThreatLens i körning](screenshot.png)
 
+## Flaggor
+
+| Flagga | Beskrivning |
+|---|---|
+| `-h`, `--help` | Visar hjälptext. |
+| `--version` | Visar versionsnummer. |
+| `--online` | Hämtar extern SSH-hotlista från blocklist.de. |
+
+Utan flaggor körs analysen lokalt.
+Felaktiga flaggor ger ett felmeddelande och exit-kod 2.
+
 ## Projektfiler
 
 | Fil | Beskrivning |

@@ -204,6 +204,35 @@ den nya projektstrukturen (issue #3).
 Jag testade ändringarna lokalt och fick förväntat
 resultat på samtliga kontroller.
 
+## 2026-12-23 – AGENTS.md och VISION.md
+
+Med stöd från AI tog jag fram AGENTS.md och VISION.md
+utifrån kurskraven och projektets struktur.
+
+Jag granskade innehållet och kontrollerade att
+instruktioner, säkerhetsbegränsningar och framtida
+mål är anpassade till ThreatLens.
+
+Arbetet genomfördes utifrån issue #5.
+
+## 2026-12-23 – Granskning och flagghantering
+
+Med AI-stöd granskade och testade jag PR #7 i en
+separat worktree. PR #4 och PR #7 mergades till main.
+
+Utifrån issue #6 tog jag hjälp av AI för att förstå
+och implementera argparse med --help och --version
+samt felhantering av okända flaggor.
+
+Testade i Kali:
+- Hjälp- och versionsflagga: exit-kod 0.
+- Felstavad och förkortad flagga: exit-kod 2.
+- Lokal analys: två träffar, exit-kod 0.
+- Onlineanalys: två träffar, exit-kod 0.
+
+Samtliga tester gav förväntat resultat.
+README uppdaterades med information om flaggorna.
+
 ## 2026-12-23 – Felhantering vid export av resultat
 
 Med OpenCode och GPT-6 Sol tog jag fram och skapade issue #10 efter egen granskning och godkännande.
@@ -255,3 +284,47 @@ Markdown-formatering och Git-hantering.
 Genomförde körningen i Kali, tog skärmdumpen,
 uppdaterade README och granskade ändringarna med
 git diff och git diff --check.
+
+## 2026-12-28 – Förbättrad felhantering och beroendekontroll (issue #13)
+
+### Ändringar
+- Lagt till kontroll av att curl finns tillgängligt vid onlineanalys.
+- Vid saknad curl visas en varning och analysen fortsätter med lokal hotinformation.
+- Utökad felhantering med OSError och UnicodeError.
+- Felmeddelanden vid inläsning skickas till stderr.
+
+### Testning
+Samtliga tester genomfördes i en separat testmiljö i Kali Linux med syntetiska testdata.
+
+| Testfall | Resultat | Exit-kod |
+|---|---|---|
+| Normal offlineanalys | Godkänt | 0 |
+| Normal onlineanalys | Godkänt | 0 |
+| Saknad curl | Godkänt | 0 |
+| Saknad indatafil | Godkänt | 1 |
+| Katalog istället för fil | Godkänt | 1 |
+| Felaktig teckenkodning | Godkänt | 1 |
+
+Samtliga sex tester gav förväntat resultat utan okontrollerade krascher.
+
+### AI-stöd
+ChatGPT användes som stöd vid kodändringar, förklaring av felhantering, framtagning av testfall och dokumentation. Jag genomförde själv kodändringarna, testerna och granskningen av resultatet.
+
+### 2026-12-28 – Verifiering efter merge-konflikt (PR #16)
+
+Efter att merge-konflikterna lösts genomförde jag följande tester på nytt i Kali Linux:
+
+| Test | Exit-kod | Resultat |
+|---|---:|---|
+| Hjälpflagga (--help) | 0 | Godkänt |
+| Versionsflagga (--version) | 0 | Godkänt |
+| Okänd flagga | 2 | Godkänt |
+| Förkortad flagga (--on) | 2 | Godkänt |
+| Offlineanalys | 0 | Godkänt |
+| Onlineanalys | 0 | Godkänt |
+| Simulerad avsaknad av curl | 0 | Godkänt |
+| Katalog istället för loggfil | 1 | Godkänt |
+
+Samtliga åtta tester godkändes. AI användes som stöd vid konfliktlösning och framtagning av testkommandon. Jag genomförde själv testerna och verifierade resultaten.
+
+Testet av felaktig indata genomfördes i en separat testmiljö för att inte påverka projektets originalfiler.

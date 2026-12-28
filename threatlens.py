@@ -2,7 +2,29 @@
 import subprocess
 import sys
 import ipaddress
+import shutil
+import argparse
 
+# ===== FLAGGOR =====
+
+parser = argparse.ArgumentParser(
+    description="ThreatLens - analys av nätverksloggar.",
+    allow_abbrev=False
+)
+
+parser.add_argument(
+    "--online",
+    action="store_true",
+    help="Hämta extern SSH-hotlista från blocklist.de."
+)
+
+parser.add_argument(
+    "--version",
+    action="version",
+    version="ThreatLens 0.1.0"
+)
+
+args = parser.parse_args()
 
 # ===== TERMINALINSTÄLLNINGAR OCH FÄRGER =====
 
@@ -37,13 +59,20 @@ try:
                 logs.append(line.strip())
 
 except FileNotFoundError as error:
-    print("Filen saknas:", error.filename)
+    print("Filen saknas:", error.filename, file=sys.stderr)
+    raise SystemExit(1)
+
+except (OSError, UnicodeError) as error:
+    print(f"Fel vid inläsning: {error}", file=sys.stderr)
     raise SystemExit(1)
     
 
 # ===== EXTERN HOTINFORMATION =====
 
-if "--online" in sys.argv:
+if args.online and shutil.which("curl") is None:
+    print("Varning: curl saknas. Fortsätter med lokal hotinformation.", file=sys.stderr)
+
+elif args.online:
     try:
         response = subprocess.run(
             ["curl", "-fLsS", "--compressed", "--max-time", "20",
