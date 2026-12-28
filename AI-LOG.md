@@ -214,3 +214,53 @@ instruktioner, säkerhetsbegränsningar och framtida
 mål är anpassade till ThreatLens.
 
 Arbetet genomfördes utifrån issue #5.
+
+## 2026-12-23 – Granskning och flagghantering
+
+Med AI-stöd granskade och testade jag PR #7 i en
+separat worktree. PR #4 och PR #7 mergades till main.
+
+Utifrån issue #6 tog jag hjälp av AI för att förstå
+och implementera argparse med --help och --version
+samt felhantering av okända flaggor.
+
+Testade i Kali:
+- Hjälp- och versionsflagga: exit-kod 0.
+- Felstavad och förkortad flagga: exit-kod 2.
+- Lokal analys: två träffar, exit-kod 0.
+- Onlineanalys: två träffar, exit-kod 0.
+
+Samtliga tester gav förväntat resultat.
+README uppdaterades med information om flaggorna.
+
+## 2026-12-23 – Felhantering vid export av resultat
+
+Med OpenCode och GPT-6 Sol tog jag fram och skapade issue #10 efter egen granskning och godkännande.
+
+AI-agenten föreslog och implementerade felhantering vid skrivning till results.txt. Jag granskade och godkände kodändringen.
+
+Testerna genomfördes med syntetiska data i en separat testmiljö. Jag upprepade sedan testerna själv i Kali.
+
+- Normal analys: exit-kod 0.
+- Fel vid öppning av resultatfil: exit-kod 1.
+- Simulerat fel under skrivning: exit-kod 1.
+- Inga Python-tracebacks eller missvisande sparbekräftelser vid skrivfel.
+
+Samtliga tester gav förväntat resultat. Ändringar och terminalkommandon godkändes av mig enligt principen Human in the Loop.
+
+## 2026-12-27 – Ny PR i Patrics projekt
+
+Gjorde om min tidigare PR så att flaggorna `--help` och `--output` fungerar med Patrics uppdaterade skript.
+
+**AI-stöd:**
+- Hjälp med Git, brancher och kodändringar.
+- Förslag på testfall.
+- Stöd vid dokumentation.
+
+**Eget arbete:**
+- Genomförde och granskade kodändringarna.
+- Utförde åtta tester i Kali.
+- Skapade en ny PR mot `main`.
+
+**Resultat:**
+Alla tester fungerade som förväntat och Patrics befintliga funktionalitet behölls.

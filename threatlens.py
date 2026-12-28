@@ -2,7 +2,28 @@
 import subprocess
 import sys
 import ipaddress
+import argparse
 
+# ===== FLAGGOR =====
+
+parser = argparse.ArgumentParser(
+    description="ThreatLens - analys av nätverksloggar.",
+    allow_abbrev=False
+)
+
+parser.add_argument(
+    "--online",
+    action="store_true",
+    help="Hämta extern SSH-hotlista från blocklist.de."
+)
+
+parser.add_argument(
+    "--version",
+    action="version",
+    version="ThreatLens 0.1.0"
+)
+
+args = parser.parse_args()
 
 # ===== TERMINALINSTÄLLNINGAR OCH FÄRGER =====
 
@@ -43,7 +64,7 @@ except FileNotFoundError as error:
 
 # ===== EXTERN HOTINFORMATION =====
 
-if "--online" in sys.argv:
+if args.online:
     try:
         response = subprocess.run(
             ["curl", "-fLsS", "--compressed", "--max-time", "20",
@@ -136,14 +157,18 @@ else:
 
 # ===== EXPORT AV ANALYSRESULTAT =====
 
-with open("results.txt", "w") as file:
-    file.write(f"Inlästa loggrader: {len(logs)}\n")
-    file.write(f"Analyserade loggrader: {analyzed_logs}\n")
-    file.write(f"Ogiltiga loggrader: {invalid_logs}\n")
-    file.write(f"Antal träffar: {hits}\n\n")
+try:
+    with open("results.txt", "w") as file:
+        file.write(f"Inlästa loggrader: {len(logs)}\n")
+        file.write(f"Analyserade loggrader: {analyzed_logs}\n")
+        file.write(f"Ogiltiga loggrader: {invalid_logs}\n")
+        file.write(f"Antal träffar: {hits}\n\n")
 
-    for log in matched_logs:
-        file.write(log + "\n")
+        for log in matched_logs:
+            file.write(log + "\n")
+except OSError as error:
+    print(f"Fel: kunde inte spara results.txt: {error}", file=sys.stderr)
+    raise SystemExit(1)
 
 print("Resultatet har sparats i results.txt")
 
