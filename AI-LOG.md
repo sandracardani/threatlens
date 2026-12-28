@@ -265,6 +265,26 @@ Gjorde om min tidigare PR så att flaggorna `--help` och `--output` fungerar med
 **Resultat:**
 Alla tester fungerade som förväntat och Patrics befintliga funktionalitet behölls.
 
+## 2026-12-28 – Komplettering av README (issue #12)
+
+### Genomfört arbete
+- Lagt till installationsinstruktioner.
+- Verifierat att Python 3 och curl finns installerade.
+- Kört ThreatLens med syntetiska testdata.
+- Tagit en skärmdump av analysresultatet.
+- Uppdaterat flödesschemat utifrån tidigare kodändringar.
+- Kompletterat projektöversikten med AGENTS.md och VISION.md.
+
+### AI-stöd
+ChatGPT användes som stöd vid formulering av
+installationsinstruktioner, uppdatering av flödesschemat,
+Markdown-formatering och Git-hantering.
+
+### Egen insats
+Genomförde körningen i Kali, tog skärmdumpen,
+uppdaterade README och granskade ändringarna med
+git diff och git diff --check.
+
 ## 2026-12-28 – Förbättrad felhantering och beroendekontroll (issue #13)
 
 ### Ändringar
@@ -308,3 +328,20 @@ Efter att merge-konflikterna lösts genomförde jag följande tester på nytt i 
 Samtliga åtta tester godkändes. AI användes som stöd vid konfliktlösning och framtagning av testkommandon. Jag genomförde själv testerna och verifierade resultaten.
 
 Testet av felaktig indata genomfördes i en separat testmiljö för att inte påverka projektets originalfiler.
+
+## 2026-12-28 – Slutlig uppdatering av README (PR #15)
+
+### Genomfört arbete
+- Löste merge-konflikter i README.md och AI-LOG.md.
+- Uppdaterade flödesschemat med kontroll av curl.
+- Förtydligade funktioner, installation och användning.
+- Kompletterade dokumentationen med testfall och exit-koder.
+- Kontrollerade ändringarna med git diff och git diff --check.
+
+### AI-stöd
+ChatGPT användes som stöd vid konfliktlösning,
+formulering av dokumentation och uppdatering av flödesschemat.
+
+### Egen insats
+Genomförde ändringarna, löste konflikterna och
+granskade dokumentationen.
