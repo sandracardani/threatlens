@@ -2,6 +2,7 @@
 import subprocess
 import sys
 import ipaddress
+import shutil
 
 
 # ===== TERMINALINSTÄLLNINGAR OCH FÄRGER =====
@@ -37,13 +38,20 @@ try:
                 logs.append(line.strip())
 
 except FileNotFoundError as error:
-    print("Filen saknas:", error.filename)
+    print("Filen saknas:", error.filename, file=sys.stderr)
+    raise SystemExit(1)
+
+except (OSError, UnicodeError) as error:
+    print(f"Fel vid inläsning: {error}", file=sys.stderr)
     raise SystemExit(1)
     
 
 # ===== EXTERN HOTINFORMATION =====
 
-if "--online" in sys.argv:
+if "--online" in sys.argv and shutil.which("curl") is None:
+    print("Varning: curl saknas. Fortsätter med lokal hotinformation.", file=sys.stderr)
+
+elif "--online" in sys.argv:
     try:
         response = subprocess.run(
             ["curl", "-fLsS", "--compressed", "--max-time", "20",

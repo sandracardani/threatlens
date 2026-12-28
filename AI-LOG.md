@@ -235,3 +235,28 @@ Gjorde om min tidigare PR så att flaggorna `--help` och `--output` fungerar med
 
 **Resultat:**
 Alla tester fungerade som förväntat och Patrics befintliga funktionalitet behölls.
+
+## 2026-12-28 – Förbättrad felhantering och beroendekontroll (issue #13)
+
+### Ändringar
+- Lagt till kontroll av att curl finns tillgängligt vid onlineanalys.
+- Vid saknad curl visas en varning och analysen fortsätter med lokal hotinformation.
+- Utökad felhantering med OSError och UnicodeError.
+- Felmeddelanden vid inläsning skickas till stderr.
+
+### Testning
+Samtliga tester genomfördes i en separat testmiljö i Kali Linux med syntetiska testdata.
+
+| Testfall | Resultat | Exit-kod |
+|---|---|---|
+| Normal offlineanalys | Godkänt | 0 |
+| Normal onlineanalys | Godkänt | 0 |
+| Saknad curl | Godkänt | 0 |
+| Saknad indatafil | Godkänt | 1 |
+| Katalog istället för fil | Godkänt | 1 |
+| Felaktig teckenkodning | Godkänt | 1 |
+
+Samtliga sex tester gav förväntat resultat utan okontrollerade krascher.
+
+### AI-stöd
+ChatGPT användes som stöd vid kodändringar, förklaring av felhantering, framtagning av testfall och dokumentation. Jag genomförde själv kodändringarna, testerna och granskningen av resultatet.
