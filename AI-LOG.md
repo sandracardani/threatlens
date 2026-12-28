@@ -235,3 +235,23 @@ Gjorde om min tidigare PR så att flaggorna `--help` och `--output` fungerar med
 
 **Resultat:**
 Alla tester fungerade som förväntat och Patrics befintliga funktionalitet behölls.
+
+## 2026-12-28 – Komplettering av README (issue #12)
+
+### Genomfört arbete
+- Lagt till installationsinstruktioner.
+- Verifierat att Python 3 och curl finns installerade.
+- Kört ThreatLens med syntetiska testdata.
+- Tagit en skärmdump av analysresultatet.
+- Uppdaterat flödesschemat utifrån tidigare kodändringar.
+- Kompletterat projektöversikten med AGENTS.md och VISION.md.
+
+### AI-stöd
+ChatGPT användes som stöd vid formulering av
+installationsinstruktioner, uppdatering av flödesschemat,
+Markdown-formatering och Git-hantering.
+
+### Egen insats
+Genomförde körningen i Kali, tog skärmdumpen,
+uppdaterade README och granskade ändringarna med
+git diff och git diff --check.

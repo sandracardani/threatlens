@@ -20,18 +20,45 @@ Projektet är utvecklat inom kursen Applied Scripting.
 
 ```mermaid
 flowchart TD
-    A["network.log"] --> C["Läs in och bearbeta lokala filer"]
+    S["Starta ThreatLens"] --> P{"Kontrollera flaggor"}
+    P -->|--help eller --version| Q["Visa information och avsluta"]
+    P -->|Ogiltig flagga| R["Felmeddelande och avsluta"]
+    P -->|Normal körning eller --online| C["Läs in lokala filer"]
+    A["network.log"] --> C
     B["threatlist.txt"] --> C
     C --> D{"Onlineläge?"}
-    D -->|Ja| E["Hämta SSH-hotlista från Blocklist.de via curl"]
-    E --> F["Validera och lägg till externa hotindikatorer"]
-    D -->|Nej| G["Validera nätverksloggrader"]
-    F --> G
+    D -->|Ja| E["Hämta extern hotlista via curl"]
+    E --> F["Validera och lägg till hotindikatorer"]
+    D -->|Nej| T{"Finns hotindikatorer?"}
+    F --> T
+    T -->|Nej| U["Felmeddelande och avsluta"]
+    T -->|Ja| G["Validera nätverksloggrader"]
     G --> H["Jämför käll- och destinations-IP mot hotlistan"]
     H --> I["Sammanställ träffar och analysstatistik"]
     I --> J["Terminalutskrift"]
-    I --> K["results.txt"]
+    I --> K["Exportera till results.txt"]
+    K --> L{"Lyckades exporten?"}
+    L -->|Ja| M["Bekräfta sparat resultat"]
+    L -->|Nej| N["Felmeddelande och avsluta"]
 ```
+
+## Installation
+
+Klona projektet:
+
+```bash
+git clone https://github.com/sandracardani/threatlens.git
+cd threatlens
+```
+
+Installera nödvändiga beroenden om de saknas:
+
+```bash
+sudo apt install python3 curl
+```
+
+Inga externa Python-paket krävs.
+
 ## Användning
 
 Skriptet är utvecklat och testat i Kali Linux och kräver Python 3 samt curl för onlineläget.
@@ -46,6 +73,12 @@ Skriptet är utvecklat och testat i Kali Linux och kräver Python 3 samt curl f�
 
 Kommandona körs från projektmappen.
 
+## Exempel på körning
+
+Nedan visas en lokal analys med syntetiska testdata.
+
+![ThreatLens i körning](screenshot.png)
+
 ## Projektfiler
 
 | Fil | Beskrivning |
@@ -54,6 +87,10 @@ Kommandona körs från projektmappen.
 | network.log | Simulerad nätverkstrafik |
 | threatlist.txt | Lokal hotlista |
 | results.txt | Genererat analysresultat |
+| screenshot.png | Exempel på körning med syntetiska testdata |
+| README.md | Projektdokumentation och användarinstruktioner |
+| AGENTS.md | Riktlinjer för kod, säkerhet och AI-agenter |
+| VISION.md | Projektets mål och framtida utveckling |
 | AI-LOG.md | Utvecklingsprocess och AI-stöd |
 | .gitignore | Undantar resultatfilen från Git |
 
@@ -82,4 +119,3 @@ Skriptet är anpassat till projektets loggformat och räknar matchande loggrader
 ## Utvecklingsprocess
 
 Projektet har utvecklats stegvis med versionshantering i Git och stöd från AI. Utvecklingsprocessen, förbättringarna och genomförda tester dokumenteras i AI-LOG.md.
-
