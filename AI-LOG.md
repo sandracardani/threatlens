@@ -328,3 +328,20 @@ Efter att merge-konflikterna lösts genomförde jag följande tester på nytt i 
 Samtliga åtta tester godkändes. AI användes som stöd vid konfliktlösning och framtagning av testkommandon. Jag genomförde själv testerna och verifierade resultaten.
 
 Testet av felaktig indata genomfördes i en separat testmiljö för att inte påverka projektets originalfiler.
+
+## 2026-12-28 – Slutlig uppdatering av README (PR #15)
+
+### Genomfört arbete
+- Löste merge-konflikter i README.md och AI-LOG.md.
+- Uppdaterade flödesschemat med kontroll av curl.
+- Förtydligade funktioner, installation och användning.
+- Kompletterade dokumentationen med testfall och exit-koder.
+- Kontrollerade ändringarna med git diff och git diff --check.
+
+### AI-stöd
+ChatGPT användes som stöd vid konfliktlösning,
+formulering av dokumentation och uppdatering av flödesschemat.
+
+### Egen insats
+Genomförde ändringarna, löste konflikterna och
+granskade dokumentationen.

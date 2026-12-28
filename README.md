@@ -15,6 +15,8 @@ Projektet är utvecklat inom kursen Applied Scripting.
 - Identifiering och rödmarkering av matchande IP-adresser.
 - Sammanställning och export av analysresultat.
 - Felhantering av saknade filer och ogiltig indata.
+- Kontroll av att curl finns tillgängligt vid onlineanalys.
+- Fortsatt lokal analys med varning om curl saknas.
 
 ## Flödesschema
 
@@ -27,7 +29,10 @@ flowchart TD
     A["network.log"] --> C
     B["threatlist.txt"] --> C
     C --> D{"Onlineläge?"}
-    D -->|Ja| E["Hämta extern hotlista via curl"]
+    D -->|Ja| X{"Finns curl?"}
+    X -->|Ja| E["Hämta extern hotlista via curl"]
+    X -->|Nej| Y["Visa varning och fortsätt lokalt"]
+    Y --> T
     E --> F["Validera och lägg till hotindikatorer"]
     D -->|Nej| T{"Finns hotindikatorer?"}
     F --> T
@@ -51,7 +56,7 @@ git clone https://github.com/sandracardani/threatlens.git
 cd threatlens
 ```
 
-Installera nödvändiga beroenden om de saknas:
+Installera Python 3 och curl om de saknas. Curl behövs endast för hämtning av extern hotinformation:
 
 ```bash
 sudo apt install python3 curl
@@ -61,7 +66,7 @@ Inga externa Python-paket krävs.
 
 ## Användning
 
-Skriptet är utvecklat och testat i Kali Linux och kräver Python 3 samt curl för onlineläget.
+Skriptet är utvecklat och testat i Kali Linux och kräver Python 3. Curl används för att hämta extern hotinformation. Om curl saknas vid onlineanalys visas en varning och analysen fortsätter lokalt.
 
 **Offline:**
 
@@ -117,9 +122,29 @@ Analysen sker lokalt utan att nätverksloggen skickas till en extern tjänst.
 
 ## Testning
 
-Skriptet har testats med och utan extern hotinformation, ogiltiga loggrader, ogiltiga IP-adresser, saknade filer samt loggrader med noll, en eller två matchande IP-adresser.
+Skriptet har testats med och utan extern hotinformation,
+ogiltiga loggrader, ogiltiga IP-adresser, saknade filer
+samt loggrader med noll, en eller två matchande IP-adresser.
+
+Ytterligare tester har genomförts för:
+
+- Hjälp- och versionsflaggor.
+- Okända och förkortade flaggor.
+- Simulerad avsaknad av curl.
+- Katalog istället för loggfil.
+- Ogiltig UTF-8-kodning.
+- Fel vid export av analysresultat.
 
 Samtliga genomförda testfall gav förväntat resultat.
+Testerna dokumenteras i AI-LOG.md.
+
+### Exit-koder
+
+| Exit-kod | Betydelse |
+|---|---|
+| 0 | Lyckad körning |
+| 1 | Fel vid körning, exempelvis inläsning eller export |
+| 2 | Ogiltiga kommandoradsargument |
 
 ## Begränsningar
 
