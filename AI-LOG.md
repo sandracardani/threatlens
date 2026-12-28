@@ -289,3 +289,22 @@ Samtliga sex tester gav förväntat resultat utan okontrollerade krascher.
 
 ### AI-stöd
 ChatGPT användes som stöd vid kodändringar, förklaring av felhantering, framtagning av testfall och dokumentation. Jag genomförde själv kodändringarna, testerna och granskningen av resultatet.
+
+### 2026-12-28 – Verifiering efter merge-konflikt (PR #16)
+
+Efter att merge-konflikterna lösts genomförde jag följande tester på nytt i Kali Linux:
+
+| Test | Exit-kod | Resultat |
+|---|---:|---|
+| Hjälpflagga (--help) | 0 | Godkänt |
+| Versionsflagga (--version) | 0 | Godkänt |
+| Okänd flagga | 2 | Godkänt |
+| Förkortad flagga (--on) | 2 | Godkänt |
+| Offlineanalys | 0 | Godkänt |
+| Onlineanalys | 0 | Godkänt |
+| Simulerad avsaknad av curl | 0 | Godkänt |
+| Katalog istället för loggfil | 1 | Godkänt |
+
+Samtliga åtta tester godkändes. AI användes som stöd vid konfliktlösning och framtagning av testkommandon. Jag genomförde själv testerna och verifierade resultaten.
+
+Testet av felaktig indata genomfördes i en separat testmiljö för att inte påverka projektets originalfiler.
