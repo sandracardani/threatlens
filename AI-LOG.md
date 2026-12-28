@@ -204,6 +204,24 @@ den nya projektstrukturen (issue #3).
 Jag testade ändringarna lokalt och fick förväntat
 resultat på samtliga kontroller.
 
+## 2026-12-23 – Granskning och flagghantering
+
+Med AI-stöd granskade och testade jag PR #7 i en
+separat worktree. PR #4 och PR #7 mergades till main.
+
+Utifrån issue #6 tog jag hjälp av AI för att förstå
+och implementera argparse med --help och --version
+samt felhantering av okända flaggor.
+
+Testade i Kali:
+- Hjälp- och versionsflagga: exit-kod 0.
+- Felstavad och förkortad flagga: exit-kod 2.
+- Lokal analys: två träffar, exit-kod 0.
+- Onlineanalys: två träffar, exit-kod 0.
+
+Samtliga tester gav förväntat resultat.
+README uppdaterades med information om flaggorna.
+
 ## 2026-12-23 – Felhantering vid export av resultat
 
 Med OpenCode och GPT-6 Sol tog jag fram och skapade issue #10 efter egen granskning och godkännande.
