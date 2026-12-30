@@ -39,3 +39,16 @@ käll- och destinations-IP-adresser mot hotindikatorer.
 - Uppdatera AI-LOG.md med utfört AI-stöd.
 - Skapa en PR med syfte, ändringar och testresultat.
 - Låt en människa granska och godkänna före merge.
+
+## Agent Skills
+
+Projektet använder två återanvändbara Agent Skills:
+
+- `skills/security-review/SKILL.md` – säkerhetsgranskning av kod.
+- `skills/pr-verification/SKILL.md` – verifiering av tester och acceptanskriterier.
+
+AI-agenten ska läsa och följa relevanta skills vid kodändringar
+och granskning inför pull requests.
+
+Tillämpade skills och verifierade resultat ska dokumenteras i PR:n.
+Användaren ansvarar för slutlig granskning och godkännande.
