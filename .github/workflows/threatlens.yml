@@ -14,7 +14,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -29,3 +29,25 @@ jobs:
           grep -Fx "Analyserade loggrader: 4" results.txt
           grep -Fx "Ogiltiga loggrader: 0" results.txt
           grep -Fx "Antal träffar: 2" results.txt
+
+      - name: Bandit security analysis
+        if: success() || failure()
+        run: |
+          python3 -m pip install bandit
+          bandit threatlens.py
+
+      - name: Gitleaks secret scanning
+        if: success() || failure()
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gitleaks
+          gitleaks detect --source . --no-git --redact
+
+      - name: ClamAV malware scanning
+        if: success() || failure()
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clamav
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam
+          clamscan -r -i . --exclude-dir='^\.git$'
