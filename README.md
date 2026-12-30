@@ -10,6 +10,7 @@ Projektet är utvecklat inom kursen Applied Scripting.
 
 ## Funktioner
 
+- Miljökontroll av operativsystem och Pythonversion vid uppstart.
 - Inläsning och validering av loggrader och IP-adresser.
 - Automatisk hämtning av extern hotinformation i onlineläget.
 - Identifiering och rödmarkering av matchande IP-adresser.
@@ -25,7 +26,9 @@ flowchart TD
     S["Starta ThreatLens"] --> P{"Kontrollera flaggor"}
     P -->|--help eller --version| Q["Visa information och avsluta"]
     P -->|Ogiltig flagga| R["Felmeddelande och avsluta"]
-    P -->|Normal körning eller --online| C["Läs in lokala filer"]
+    P -->|Normal körning eller --online| ENV{"Godkänd körmiljö?"}
+    ENV -->|Nej| ERR["Felmeddelande och avsluta"]
+    ENV -->|Ja| C["Läs in lokala filer"]
     A["network.log"] --> C
     B["threatlist.txt"] --> C
     C --> D{"Onlineläge?"}
@@ -66,7 +69,9 @@ Inga externa Python-paket krävs.
 
 ## Användning
 
-Skriptet är utvecklat och testat i Kali Linux och kräver Python 3. Curl används för att hämta extern hotinformation. Om curl saknas vid onlineanalys visas en varning och analysen fortsätter lokalt.
+Skriptet är utvecklat och testat i Kali Linux och kräver Python 3.7 eller senare. Vid uppstart kontrolleras operativsystem och Pythonversion. Miljökontrollen tillåter Linux, Windows och macOS, men skriptet har endast testats i Kali Linux.
+
+Curl används för att hämta extern hotinformation. Om curl saknas vid onlineanalys visas en varning och analysen fortsätter lokalt.
 
 **Offline:**
 
@@ -128,7 +133,10 @@ samt loggrader med noll, en eller två matchande IP-adresser.
 
 Ytterligare tester har genomförts för:
 
-- Hjälp- och versionsflaggor.
+- Miljökontroll vid normal offline- och onlinekörning.
+- Simulerat operativsystem som inte stöds.
+- Simulerad Pythonversion som inte uppfyller minimikravet.
+- Kontroll av att hjälp- och versionsflaggorna fortfarande fungerar.
 - Okända och förkortade flaggor.
 - Simulerad avsaknad av curl.
 - Katalog istället för loggfil.
@@ -143,7 +151,7 @@ Testerna dokumenteras i AI-LOG.md.
 | Exit-kod | Betydelse |
 |---|---|
 | 0 | Lyckad körning |
-| 1 | Fel vid körning, exempelvis inläsning eller export |
+| 1 | Fel vid miljökontroll, inläsning eller export |
 | 2 | Ogiltiga kommandoradsargument |
 
 ## Begränsningar
