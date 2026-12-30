@@ -345,3 +345,29 @@ formulering av dokumentation och uppdatering av flödesschemat.
 ### Egen insats
 Genomförde ändringarna, löste konflikterna och
 granskade dokumentationen.
+
+## 2026-12-30 – Miljökontroll
+
+**Syfte:** Komplettera skriptet med miljökontroll enligt kurskrav 2b.
+
+**Ändringar:**
+- Importerat modulen `platform`.
+- Lagt till kontroll av operativsystem och Pythonversion.
+- Lagt till felmeddelanden och exitkod 1 vid en körmiljö som inte uppfyller systemkraven.
+- Uppdaterat README och flödesschemat.
+
+**AI-användning:**
+ChatGPT användes som stöd för kodförslag, förståelse av modulen platform, framtagning av testfall och dokumentation. Jag implementerade själv ändringarna, granskade koden och genomförde testerna i Kali Linux.
+
+**Genomförda tester:**
+
+| Testfall | Exitkod | Resultat |
+|---|---|---|
+| Offlinekörning | 0 | Godkänt |
+| Onlinekörning | 0 | Godkänt |
+| Simulerat operativsystem som inte stöds | 1 | Godkänt |
+| Simulerad för gammal Pythonversion | 1 | Godkänt |
+| Hjälpflagga | 0 | Godkänt |
+| Versionsflagga | 0 | Godkänt |
+
+Samtliga testfall gav förväntat resultat. Windows och macOS har inte testats i respektive miljö.

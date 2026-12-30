@@ -4,6 +4,7 @@ import sys
 import ipaddress
 import shutil
 import argparse
+import platform
 
 # ===== FLAGGOR =====
 
@@ -32,6 +33,21 @@ RED = "\033[31m" if sys.stdout.isatty() else ""
 RESET = "\033[0m" if sys.stdout.isatty() else ""
 
 print("\n--- ThreatLens ---\n")
+
+# ===== MILJÖKONTROLL =====
+
+operating_system = platform.system()
+
+print("Operativsystem:", operating_system)
+print("Pythonversion:", platform.python_version())
+
+if operating_system not in ("Linux", "Windows", "Darwin"):
+    print("Fel: operativsystemet stöds inte.", file=sys.stderr)
+    raise SystemExit(1)
+
+if sys.version_info < (3, 7):
+    print("Fel: Python 3.7 eller senare krävs.", file=sys.stderr)
+    raise SystemExit(1)
 
 # ===== INLÄSNING AV LOKALA FILER =====
 
