@@ -5,6 +5,8 @@ import ipaddress
 import shutil
 import argparse
 import platform
+import os
+from datetime import datetime
 
 # ===== FLAGGOR =====
 
@@ -17,6 +19,12 @@ parser.add_argument(
     "--online",
     action="store_true",
     help="Hämta extern SSH-hotlista från blocklist.de."
+)
+
+parser.add_argument(
+    "--archive",
+    action="store_true",
+    help="Spara även resultatet i archive/."
 )
 
 parser.add_argument(
@@ -197,4 +205,32 @@ except OSError as error:
     raise SystemExit(1)
 
 print("Resultatet har sparats i results.txt")
+
+if args.archive:
+    try:
+        os.makedirs("archive", exist_ok=True)
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        suffix = 0
+
+        with open("results.txt", "rb") as source:
+            while True:
+                filename = f"archive/results_{timestamp}"
+                if suffix:
+                    filename += f"_{suffix}"
+                filename += ".txt"
+
+                try:
+                    destination = open(filename, "xb")
+                except FileExistsError:
+                    suffix += 1
+                    continue
+
+                with destination:
+                    shutil.copyfileobj(source, destination)
+                break
+    except OSError as error:
+        print(f"Fel: kunde inte arkivera resultatet: {error}", file=sys.stderr)
+        raise SystemExit(1)
+
+    print(f"Resultatet har även sparats i {filename}")
 

@@ -15,6 +15,7 @@ Projektet är utvecklat inom kursen Applied Scripting.
 - Automatisk hämtning av extern hotinformation i onlineläget.
 - Identifiering och rödmarkering av matchande IP-adresser.
 - Sammanställning och export av analysresultat.
+- Valfri arkivering av resultat med `--archive`.
 - Felhantering av saknade filer och ogiltig indata.
 - Kontroll av att curl finns tillgängligt vid onlineanalys.
 - Fortsatt lokal analys med varning om curl saknas.
@@ -26,7 +27,7 @@ flowchart TD
     S["Starta ThreatLens"] --> P{"Kontrollera flaggor"}
     P -->|--help eller --version| Q["Visa information och avsluta"]
     P -->|Ogiltig flagga| R["Felmeddelande och avsluta"]
-    P -->|Normal körning eller --online| ENV{"Godkänd körmiljö?"}
+    P -->|Normal körning, --online eller --archive| ENV{"Godkänd körmiljö?"}
     ENV -->|Nej| ERR["Felmeddelande och avsluta"]
     ENV -->|Ja| C["Läs in lokala filer"]
     A["network.log"] --> C
@@ -46,7 +47,12 @@ flowchart TD
     I --> J["Terminalutskrift"]
     I --> K["Exportera till results.txt"]
     K --> L{"Lyckades exporten?"}
-    L -->|Ja| M["Bekräfta sparat resultat"]
+    L -->|Ja| V{"--archive?"}
+    V -->|Ja| W["Spara separat fil i archive/"]
+    W --> X2{"Lyckades arkiveringen?"}
+    X2 -->|Ja| M["Bekräfta sparat resultat"]
+    X2 -->|Nej| N
+    V -->|Nej| M
     L -->|Nej| N["Felmeddelande och avsluta"]
 ```
 
@@ -81,6 +87,15 @@ Curl används för att hämta extern hotinformation. Om curl saknas vid onlinean
 
 `python3 threatlens.py --online`
 
+**Arkivera resultat (kan kombineras med `--online`):**
+
+`python3 threatlens.py --archive`
+
+Resultatet skrivs alltid till `results.txt`. Med `--archive` sparas dessutom
+en kopia i `archive/` med tidsstämpel i filnamnet. Om tidsstämpeln redan finns
+läggs ett löpnummer till; befintliga arkivfiler skrivs aldrig över.
+Arkiveringsfel ger ett felmeddelande och exit-kod 1. `archive/` ignoreras av Git.
+
 Kommandona körs från projektmappen.
 
 ## Exempel på körning
@@ -96,6 +111,7 @@ Nedan visas en lokal analys med syntetiska testdata.
 | `-h`, `--help` | Visar hjälptext. |
 | `--version` | Visar versionsnummer. |
 | `--online` | Hämtar extern SSH-hotlista från blocklist.de. |
+| `--archive` | Sparar även resultatet som en separat tidsstämplad fil i `archive/`. |
 
 Utan flaggor körs analysen lokalt.
 Felaktiga flaggor ger ett felmeddelande och exit-kod 2.
@@ -108,12 +124,13 @@ Felaktiga flaggor ger ett felmeddelande och exit-kod 2.
 | network.log | Simulerad nätverkstrafik |
 | threatlist.txt | Lokal hotlista |
 | results.txt | Genererat analysresultat |
+| archive/ | Tidsstämplade analysresultat (ignoreras av Git) |
 | screenshot.png | Exempel på körning med syntetiska testdata |
 | README.md | Projektdokumentation och användarinstruktioner |
 | AGENTS.md | Riktlinjer för kod, säkerhet och AI-agenter |
 | VISION.md | Projektets mål och framtida utveckling |
 | AI-LOG.md | Utvecklingsprocess och AI-stöd |
-| .gitignore | Undantar resultatfilen från Git |
+| .gitignore | Undantar resultatfilen och arkivet från Git |
 
 ## Datakällor
 
@@ -151,7 +168,7 @@ Testerna dokumenteras i AI-LOG.md.
 | Exit-kod | Betydelse |
 |---|---|
 | 0 | Lyckad körning |
-| 1 | Fel vid miljökontroll, inläsning eller export |
+| 1 | Fel vid miljökontroll, inläsning, export eller arkivering |
 | 2 | Ogiltiga kommandoradsargument |
 
 ## Begränsningar
