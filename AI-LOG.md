@@ -389,3 +389,13 @@ Med stöd av ChatGPT skapade jag två Agent Skills: `security-review` och `pr-ve
 OpenCode tillämpade båda vid granskning av PR #21. Åtta isolerade testfall passerade och säkerhetskontrollerna verifierades.
 
 Jag godkände agentens kommandon stegvis, granskade testresultaten och godkände de två motiverade Bandit-undantagen. Agenten gjorde inga ändringar i projektfilerna.
+
+## 2026-12-30 – Retroaktiv PR-granskning
+
+OpenCode tillämpade `security-review` och `pr-verification` på tio tidigare mergade PR:er.
+
+Historiska kodversioner granskades med Bandit och isolerade funktionstester med syntetiska testdata. Testresultat och kvarstående begränsningar dokumenterades individuellt i respektive PR.
+
+Jag godkände kommandon stegvis, granskade resultaten och godkände kommentarerna innan OpenCode publicerade dem.
+
+ChatGPT användes som stöd vid instruktioner, granskning och verifiering. Inga historiska commits eller projektfiler ändrades under granskningen.
