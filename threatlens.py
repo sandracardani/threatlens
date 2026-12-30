@@ -1,5 +1,5 @@
 # ===== IMPORT AV MODULER =====
-import subprocess
+import subprocess  # nosec B404 - Granskad användning av curl
 import sys
 import ipaddress
 import shutil
@@ -85,13 +85,15 @@ except (OSError, UnicodeError) as error:
 
 # ===== EXTERN HOTINFORMATION =====
 
-if args.online and shutil.which("curl") is None:
+curl_path = shutil.which("curl")
+
+if args.online and curl_path is None:
     print("Varning: curl saknas. Fortsätter med lokal hotinformation.", file=sys.stderr)
 
 elif args.online:
     try:
-        response = subprocess.run(
-            ["curl", "-fLsS", "--compressed", "--max-time", "20",
+        response = subprocess.run(  # nosec B603 - Fasta argument, ingen användarindata
+            [curl_path, "-fLsS", "--compressed", "--max-time", "20",
              "https://lists.blocklist.de/lists/ssh.txt"],
             capture_output=True,
             text=True,
