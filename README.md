@@ -163,3 +163,13 @@ Skriptet är anpassat till projektets loggformat och räknar matchande loggrader
 ## Utvecklingsprocess
 
 Projektet har utvecklats stegvis med versionshantering i Git och stöd från AI. Utvecklingsprocessen, förbättringarna och genomförda tester dokumenteras i AI-LOG.md.
+
+## Automatiserade säkerhetskontroller (CI)
+
+GitHub Actions kör automatiskt funktionstester och tre säkerhetskontroller vid pull requests och push till main:
+
+- **Bandit** – säkerhetsanalys av Python-koden.
+- **Gitleaks** – söker efter API-nycklar, tokens och andra hemligheter.
+- **ClamAV** – skannar efter skadlig kod.
+
+Samtliga kontroller har verifierats. Historik över både lyckade och misslyckade körningar finns under Actions i GitHub.

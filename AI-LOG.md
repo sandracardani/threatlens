@@ -371,3 +371,21 @@ ChatGPT användes som stöd för kodförslag, förståelse av modulen platform, 
 | Versionsflagga | 0 | Godkänt |
 
 Samtliga testfall gav förväntat resultat. Windows och macOS har inte testats i respektive miljö.
+
+## 2026-12-30 – Automatiserade säkerhetskontroller
+
+Med stöd av ChatGPT konfigurerade jag GitHub Actions med Bandit, Gitleaks och ClamAV.
+
+Bandit identifierade tre varningar. Med AI-stöd förbättrade jag sökvägshanteringen för curl och lade till två motiverade undantag efter granskning.
+
+Jag testade offline- och onlineläget samt körde Bandit lokalt. Samtliga kontroller passerade därefter i GitHub Actions.
+
+AI bidrog med kodförslag, förklaringar och felsökning. Jag genomförde ändringarna, testerna och verifierade resultaten.
+
+## 2026-12-30 – Agent Skills och mänsklig kontroll
+
+Med stöd av ChatGPT skapade jag två Agent Skills: `security-review` och `pr-verification`.
+
+OpenCode tillämpade båda vid granskning av PR #21. Åtta isolerade testfall passerade och säkerhetskontrollerna verifierades.
+
+Jag godkände agentens kommandon stegvis, granskade testresultaten och godkände de två motiverade Bandit-undantagen. Agenten gjorde inga ändringar i projektfilerna.
