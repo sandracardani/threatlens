@@ -399,3 +399,31 @@ Historiska kodversioner granskades med Bandit och isolerade funktionstester med 
 Jag godkände kommandon stegvis, granskade resultaten och godkände kommentarerna innan OpenCode publicerade dem.
 
 ChatGPT användes som stöd vid instruktioner, granskning och verifiering. Inga historiska commits eller projektfiler ändrades under granskningen.
+
+## 2026-12-30 – Arkivering av analysresultat (issue #23)
+
+OpenCode/GPT-6 Sol lade till `--archive` på branchen `feat/archive-results`.
+Normal export till `results.txt` behölls. Vid arkivering skapas en separat
+tidsstämplad fil i `archive/` med exklusiv öppning och löpnummer vid kollision.
+README och `.gitignore` uppdaterades. Inga commits, pushes eller PR:er skapades.
+
+I en separat tillfällig miljö (`/tmp/opencode`) med enbart syntetiska loggrader
+och hotindikatorer verifierades nio testfall: hjälptext (exit 0), normal körning
+(exit 0, tre inlästa, två analyserade, en ogiltig och en träff), arkivering
+(exit 0, identiskt innehåll), två upprepade tidsstämpelkollisioner (exit 0,
+tidigare filer oförändrade), fel vid arkivmapp (exit 1, tydligt fel och
+`results.txt` bevarad), befintligt exportfel (exit 1), saknad indata (exit 1)
+och okänd flagga (exit 2). Alla nio testfall passerade.
+
+Agent Skills `security-review` och `pr-verification` tillämpades: `git diff`
+och `git diff --check` granskades, liksom indata, felhantering, beroenden och
+risken för att resultatfiler innehåller känsliga uppgifter. Arkivet ignoreras
+av Git och nätverksloggen skickas inte externt i offlineläget. Lokal Bandit
+körde utan säkerhetsfynd (exit 0), men varnade för formatet i två redan
+befintliga `nosec`-kommentarer. GitHub Actions har inte körts för denna
+opushade branch. Användaren granskar och godkänner ändringarna innan commit.
+
+Jag granskade kodändringarna manuellt och körde skriptet två gånger med
+--archive i Kali. Båda körningarna gav exit-kod 0, fyra analyserade
+loggrader och två träffar. Två unika arkivfiler skapades utan överskrivning.
+Jag godkände kodändringarna och testresultaten innan commit.
